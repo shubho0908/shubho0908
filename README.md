@@ -12,6 +12,10 @@ a little over a year of shipping production software, and most of the rest of my
 
 a prompt-to-production app platform i built solo: you describe an app, an agent writes the code, runs it in a sandbox, and hands back a preview url. the interesting part is not the model, it is the runtime around it - postgres advisory locks for run admission, an append-only event log so runs survive worker crashes and browsers replay from their last event id, bullmq workers, a network-isolated docker sandbox per chat, and a build worker that turns generated files into a routed url. the tradeoff: every stream event is a postgres write. replay and recovery become easy, but the database does real work on every run.
 
+**meridian** ([site](https://meridian.shubhojeet.me))
+
+i built meridian for myself because i wanted a fast, lightweight coding agent harness for my mac that i could tweak from the ui down to the runtime. the rust and egui app gets live updates over a websocket. it talks to codex through its app server and to claude code and opencode over acp, with support for my own models through opencode. sqlite keeps thread history and queued work across restarts, and raw output streams separately to avoid a database write per chunk. git worktrees give parallel tasks their own checkouts, and optional checkpoints show what changed each turn.
+
 **agentic chat** ([live](https://agentic.shubhojeet.com) / [github](https://github.com/shubho0908/agentic-chat))
 
 a 0-1 agent chat product: a langgraph agent loop with postgres checkpointing, pgvector hybrid search with cohere rerank, and human approval gates before any connector mutation, wrapped in ssrf and prompt-injection guardrails. the approval gates slow the happy path down on purpose - an agent that can act on your accounts should have to ask first.
